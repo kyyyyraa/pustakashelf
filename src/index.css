@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #F8F7F4;
+  --bg-surface: #FFFFFF;
+  --bg-folder: #EFEEE9;
+  --bg-folder-deep: #E5E3DC;
+  --ink-primary: #141414;
+  --ink-secondary: #595852;
+  --ink-tertiary: #6C6B64;
+  --border-subtle: rgba(20, 20, 20, 0.08);
+  --border-strong: rgba(20, 20, 20, 0.16);
+  --wood-shelf: #8F633F;
+  --wood-shelf-light: #B48459;
+  --dock-bg: rgba(20, 20, 20, 0.92);
+  --status-available-ink: #16653E;
+  --status-available-bg: #E7F5EE;
+  --status-pending-ink: #8C4F08;
+  --status-pending-bg: #FEF4E2;
+  --status-active-ink: #1D4ED8;
+  --status-active-bg: #EAF1FE;
+  --status-overdue-ink: #A61B1B;
+  --status-overdue-bg: #FCEAEA;
+  --status-neutral-ink: #4A4944;
+  --status-neutral-bg: #EEEDE8;
+}
+
+@layer base {
+  html {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    min-height: 100vh;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    outline-color: var(--ink-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ink-primary);
+    outline-offset: 2px;
+  }
+}
+
+.font-editorial {
+  font-family: "Instrument Serif", Georgia, serif;
+}
+
+.font-mono-code {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.wood-shelf-plank {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(68, 41, 18, 0.08) 0px,
+      rgba(68, 41, 18, 0.08) 18px,
+      rgba(255, 224, 189, 0.05) 18px,
+      rgba(255, 224, 189, 0.05) 42px
+    ),
+    linear-gradient(180deg, #B98A5E 0%, #986A42 48%, #704B2C 100%);
+  box-shadow:
+    0 12px 24px -10px rgba(48, 30, 14, 0.35),
+    inset 0 1px 0 rgba(255, 240, 219, 0.45);
+}
+
+.book-cover-shadow {
+  box-shadow:
+    0 14px 28px -12px rgba(20, 20, 20, 0.28),
+    0 4px 10px -4px rgba(20, 20, 20, 0.14);
+}
+
+.perspective-scene {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
